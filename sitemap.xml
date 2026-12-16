@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/</loc>
-  </url>
-  <url>
-    <loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/about.html</loc>
-  </url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/</loc></url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/about.html</loc></url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/blog.html</loc></url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/connect.html</loc></url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/blog/physical-therapist-to-marketer.html</loc></url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/blog/press-1-is-not-customer-service.html</loc></url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/blog/gen-z-missing-first-rung.html</loc></url>
+  <url><loc>https://saadiyahnaeemi1.github.io/saadiya-portfolio/blog/not-a-developer-ai-call-support.html</loc></url>
 </urlset>
