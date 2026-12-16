@@ -267,8 +267,8 @@ def about():
 
 
 def blog_index():
-    cards = ''.join(post_card(p) for p in POSTS)
-    return head('Blog | Dr. Saadiya Naeemi', 'Articles by Dr. Saadiya Naeemi on marketing, brand building, AI call agents and careers.', 'blog.html') + nav('blog') + f'''
+    cards = ''.join(post_card(p, '../') for p in POSTS)
+    return head('Blog | Dr. Saadiya Naeemi', 'Articles by Dr. Saadiya Naeemi on marketing, brand building, AI call agents and careers.', 'blog/', prefix='../') + nav('blog', '../') + f'''
 <main>
 <section class="phero"><div class="wrap">
   <div class="kicker">Blog</div>
@@ -277,7 +277,7 @@ def blog_index():
 </div></section>
 <section class="blogs" style="padding-top:20px"><div class="wrap"><div class="posts">{cards}</div></div></section>
 </main>
-''' + footer() + '\n</body>\n</html>\n'
+''' + footer('../') + '\n</body>\n</html>\n'
 
 
 def article(p):
@@ -341,11 +341,37 @@ def connect():
 ''' + footer() + '\n</body>\n</html>\n'
 
 
+def clean_url(v):
+    """Page links without .html: index.html -> folder, blog.html -> blog/, about.html -> about."""
+    if not v.endswith('.html') or (v.startswith('http') and not v.startswith(SITE)):
+        return v
+    base = v[:-5]
+    if base.endswith('index') and (base == 'index' or base.endswith('/index')):
+        base = base[:-5]
+        return base or './'
+    if base == 'blog' or base.endswith('/blog'):
+        return base + '/'
+    return base
+
+
+def clean(s):
+    return re.sub(r'((?:href|content)=")([^"]*)(")', lambda m: m.group(1) + clean_url(m.group(2)) + m.group(3), s)
+
+
+REDIRECT = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Blog | Dr. Saadiya Naeemi</title>
+<link rel="canonical" href="{SITE}blog/"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=blog/"></head>
+<body><a href="blog/">Blog</a></body></html>
+"""
+
+
 if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT, 'blog'), exist_ok=True)
-    w = lambda p, s: open(os.path.join(ROOT, p), 'w').write(s)
-    w('index.html', index()); w('about.html', about()); w('blog.html', blog_index()); w('connect.html', connect())
+    w = lambda p, s: open(os.path.join(ROOT, p), 'w').write(clean(s) if p.endswith('.html') else s)
+    w('index.html', index()); w('about.html', about()); w('blog/index.html', blog_index()); w('connect.html', connect())
+    open(os.path.join(ROOT, 'blog.html'), 'w').write(REDIRECT.replace('{SITE}', SITE))
     for p in POSTS: w(f"blog/{p['slug']}.html", article(p))
-    sm = ['', 'about.html', 'blog.html', 'connect.html'] + [f"blog/{p['slug']}.html" for p in POSTS]
+    sm = ['', 'about', 'blog/', 'connect'] + [f"blog/{p['slug']}" for p in POSTS]
     w('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in sm) + '</urlset>\n')
     print('built')
