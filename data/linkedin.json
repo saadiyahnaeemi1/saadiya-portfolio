@@ -1,6 +1,26 @@
 [
-  {"url": "https://www.linkedin.com/feed/update/urn:li:share:7538589219296866306", "title": "Physical therapist to marketer", "published_at": "2026-12-15T13:02:10Z"},
-  {"url": "https://www.linkedin.com/feed/update/urn:li:share:7538467925423394817", "title": "Press 1 is not customer service", "published_at": "2026-12-15T05:00:11Z"},
-  {"url": "https://www.linkedin.com/feed/update/urn:li:share:7538205007171465217", "title": "Gen Z and the missing first rung", "published_at": "2026-12-14T11:35:27Z"},
-  {"url": "https://www.linkedin.com/feed/update/urn:li:share:7538163843189862401", "title": "I'm not a developer: AI call support", "published_at": "2026-12-14T08:51:52Z"}
+  {
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7538589219296866306",
+    "title": "Physical therapist to marketer",
+    "published_at": "2026-12-15T13:02:10Z",
+    "text": "I have a Doctor of Physical Therapy degree. I've spent more than 10 years in marketing.\n\nPeople ask how that happened. The honest answer: I started writing content as a freelancer while studying, and I never stopped.\n\nIn 2017 I took an internship as a content writer. Since then:\n\n\u2022 2020: content strategist and email lead\n\u2022 2022: digital marketing manager at CareCloud, a Nasdaq-listed US healthcare tech company\n\u2022 2023: director of digital, PR and communications at an agency I was a partner in\n\u2022 2026: group head of brand and marketing for four businesses\n\nI've led teams of 10, 15 and 25, and reported to CEOs since 2020. I don't have an MBA. I've learned marketing by being held to numbers.\n\nPhysical therapy taught me one thing I still use: find the real problem before you treat the pain.\n\n#Marketing #CareerStory #Leadership #Pakistan"
+  },
+  {
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7538467925423394817",
+    "title": "Press 1 is not customer service",
+    "published_at": "2026-12-15T05:00:11Z",
+    "text": "Yesterday I shared that I built an AI call support system.\n\nToday, the difference most people miss: it isn't an IVR.\n\nAn IVR is a menu. \"Press 1 for sales, press 2 for support.\" If your question doesn't fit a button, you go back to the main menu or wait for an agent.\n\nAn AI call agent is a conversation. You say what you need, in your own words. It answers in real time, in Urdu or English, the way you spoke.\n\nAnd when it can't help, it doesn't trap you in a loop. It hands the call to a person, with notes on what you already said, so you don't have to repeat yourself.\n\nCustomers hate IVRs because IVRs make them do the work. A good AI agent does the work for them.\n\n#AI #CustomerSupport #CustomerExperience #Pakistan"
+  },
+  {
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7538205007171465217",
+    "title": "Gen Z and the missing first rung",
+    "published_at": "2026-12-14T11:35:27Z",
+    "text": "I've been reading a lot about this lately, and I think it's time we talked about it.\n\nGen Z and Gen Alpha have it harder than we did. And it's only going to get more difficult.\n\nI'm a millennial. I'm not saying it was easy for us. I'm saying it isn't easy for this generation either.\n\nWe grew through junior roles. We learned on the job, made mistakes, built experience and moved up step by step.\n\nThe new generation teaches itself through AI and prompting. It's faster, but there's no buffer time.\n\nThe real challenge isn't learning faster. It's finding a place to start.\n\n#FutureOfWork #GenZ #AI #Careers"
+  },
+  {
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7538163843189862401",
+    "title": "I'm not a developer: AI call support",
+    "published_at": "2026-12-14T08:51:52Z",
+    "text": "I'm not a developer.\n\nI'm a marketer who keeps learning skills outside the usual marketing job.\n\nSo I built an AI call support system.\n\nIt isn't an IVR. There's no \"press 1 for sales\". The customer calls, speaks normally, and the AI agent answers in real time.\n\nIf the AI resolves 60% of calls, a brand taking 100,000 calls a month needs 25 support agents instead of 63. That's about PKR 2.16M saved every month.\n\nI didn't need to become a developer to build this. I needed to understand the customer, the call and the cost. That part is marketing.\n\n#AI #CustomerSupport #CustomerExperience #Pakistan #Marketing"
+  }
 ]

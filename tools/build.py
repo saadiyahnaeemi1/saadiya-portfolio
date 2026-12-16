@@ -102,10 +102,15 @@ def post_card(p, prefix=''):
 LI_SCRIPT = '''<script>
 fetch('data/linkedin.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
   const row=document.getElementById('li-row');
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   list.slice(0,10).forEach(p=>{
-    const m=(p.url||'').match(/urn:li:(share|activity|ugcPost):\\d+/); if(!m) return;
     const d=new Date(p.published_at);
-    row.insertAdjacentHTML('beforeend',`<div class="li-card"><iframe src="https://www.linkedin.com/embed/feed/update/${m[0]}?collapsed=1" title="LinkedIn post" loading="lazy"></iframe><div class="meta"><span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span><a href="${p.url}" target="_blank" rel="noopener">Open on LinkedIn ›</a></div></div>`);
+    const body=esc((p.text||p.title||'').replace(/(\\s#\\w+)+\\s*$/,'')).replace(/\\n/g,'<br>');
+    const tags=((p.text||'').match(/#\\w+/g)||[]).slice(0,4).map(t=>`<span>${t}</span>`).join('');
+    row.insertAdjacentHTML('beforeend',`<a class="li-card" href="${p.url}" target="_blank" rel="noopener">
+      <div class="who"><img src="images/saadiya-portrait.jpg" alt=""><div><b>Dr. Saadiya Naeemi PT</b><small>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</small></div><svg viewBox="0 0 24 24" class="in"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22zM8 8h4.37v1.92h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.5c0-1.55-.03-3.55-2.16-3.55-2.17 0-2.5 1.69-2.5 3.44V22H8z"/></svg></div>
+      <div class="txt">${body}</div><div class="tags">${tags}</div>
+      <div class="meta"><span>Read the full post</span><span class="go">›</span></div></a>`);
   });
 }).catch(()=>{});
 </script>'''
@@ -320,16 +325,11 @@ def connect():
     <div class="rows">
       {row('mailto:' + EMAIL, 'mail', 'Email', EMAIL, False)}
       {row(LINKEDIN, 'in', 'LinkedIn', 'Dr. Saadiya Naeemi PT')}
-      {row(SITE, 'web', 'Portfolio', 'saadiyahnaeemi1.github.io/saadiya-portfolio', False)}
     </div>
     <h2>Documents</h2>
     <div class="docs">
       {row('pdfs/Dr.Saadiya_Naeemi.pdf', 'doc', 'Resume', 'PDF download')}
       {row('pdfs/Saadiya_Naeemi_Cover_Letter.pdf', 'doc', 'Cover letter', 'PDF download')}
-    </div>
-    <h2>Case studies</h2>
-    <div class="docs">
-      {''.join(row(h, 'case', t, 'PDF case study') for h, i, t in CASES)}
     </div>
     <div class="idactions">
       <a class="btn solid" href="data:text/vcard;charset=utf-8,{vcf}" download="Saadiya-Naeemi.vcf">Save to contacts</a>

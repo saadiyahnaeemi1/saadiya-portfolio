@@ -13,12 +13,22 @@ url = f'https://api.typefully.com/v2/social-sets/{SOCIAL_SET}/drafts?status=publ
 req = urllib.request.Request(url, headers={'Authorization': f'Bearer {KEY}', 'Accept': 'application/json'})
 data = json.load(urllib.request.urlopen(req, timeout=30))
 
+def full_text(draft_id):
+    r = urllib.request.Request(f'https://api.typefully.com/v2/social-sets/{SOCIAL_SET}/drafts/{draft_id}',
+                               headers={'Authorization': f'Bearer {KEY}', 'Accept': 'application/json'})
+    try:
+        d = json.load(urllib.request.urlopen(r, timeout=30))
+        return '\n\n'.join(p.get('text', '') for p in d['platforms']['linkedin']['posts'])
+    except Exception:
+        return None
+
 posts = []
-for d in data.get('results', []):
+for d in data.get('results', [])[:10]:
     u = d.get('linkedin_published_url')
     if u:
         posts.append({'url': u, 'title': d.get('draft_title') or (d.get('preview') or '')[:80],
-                      'published_at': d.get('linkedin_post_published_at') or d.get('published_at')})
+                      'published_at': d.get('linkedin_post_published_at') or d.get('published_at'),
+                      'text': full_text(d['id']) or d.get('preview') or ''})
 
 old = json.load(open(PATH)) if os.path.exists(PATH) else []
 seen = {p['url'] for p in posts}
